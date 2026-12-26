@@ -1,0 +1,1395 @@
+version: "v0.4"
+project:
+  name: Minimum Area and Extremal Configurations of Polyominoes with Deep Holes
+  description: >-
+    The minimum number of occupied cells for h deep holes is
+    3h + 2 ceil(2 sqrt(h)) + 1. The proof characterizes all minimizers,
+    determines when they are unique up to lattice isometry and classifies
+    the possible shapes of an individual deep hole at each fixed area.
+  authors: [Jin Xu]
+  responsible_maintainers: [Jin Xu]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO, math.MG]
+  msc2020: [05B50, 52C05]
+sources:
+  - title: Minimum Area and Extremal Configurations of Polyominoes with Deep Holes
+    type: article
+    id: 10.5281/zenodo.25649331
+    location: https://doi.org/10.5281/zenodo.25649331
+    relationship: formalizes
+    authors: [Jin Xu]
+    note: Preprint v2, including the original Lean development.
+status:
+  scope: >-
+    All 15 groups of mathematical results of the preprint and its appendix.
+    All 335 named public theorems are compared, including the supporting
+    lemmas. Only the separate Challenge contains statement placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: >-
+        OpenAI Codex assisted source searches, mathematical research,
+        proof development, tests, diagrams, writing, review, statement
+        extraction and mechanical verification with Lean and Mathlib v4.37.1.
+  notes: Jin Xu is the responsible author and maintainer.
+fidelity:
+  divergences: >-
+    Some statements are decomposed into several Lean results. The equivalence
+    between planar holes and discrete components is proved. Shape criteria
+    are separate existence statements. The comparisons in Appendix A use
+    transcribed integer formulas. Attribution, transcription accuracy and
+    exploratory diagnostics outside the proofs require separate checks.
+review:
+  status: agent-reviewed
+  notes: Source, statement and axiom audits. No claim of journal peer review.
+alignment:
+  namespace: DeepHoles
+  statements:
+    - source: "Related lemma for Theorem 3.3"
+      lean: DeepHoles.Congruent.refl
+      module: Solution
+      status: proved
+    - source: "Related lemma for Theorem 3.3"
+      lean: DeepHoles.Congruent.symm
+      module: Solution
+      status: proved
+    - source: "Related lemma for Theorem 3.3"
+      lean: DeepHoles.Congruent.trans
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 3.3"
+      lean: DeepHoles.Deep.ordinary
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 3.3"
+      lean: DeepHoles.Expansion.Segment.grow
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.Segment.join
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.Segment.propagate
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.bridges_of_connected
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.bridges_of_left_cols
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 3.3"
+      lean: DeepHoles.Expansion.cols_flip
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.connected_of_segments
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.dil_count
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.dil_factor
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.dil_flip
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.dil_mem
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.dil_steps
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.flip_card
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 3.3"
+      lean: DeepHoles.Expansion.flip_connected
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.gap_ys
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.left_bound
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.left_cols
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.left_count
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.left_eq_iff
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 3.3"
+      lean: DeepHoles.Expansion.left_rows
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.mem_flip
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.mem_gap
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.mem_left
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.mem_xgap
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.mem_xs'
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.mem_xs_left
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.projection_segment
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.rows_flip
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 3.3"
+      lean: DeepHoles.Expansion.seg_Icc
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.segment_iff_unique
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.verts_count
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.xleft_bound
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.xleft_count
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.xleft_eq_iff
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.xs_flip
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 2.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.Expansion.ys_flip
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 3.3"
+      lean: DeepHoles.FigureOne.expands
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 3.3"
+      lean: DeepHoles.FigureOne.minimizers
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 3.3"
+      lean: DeepHoles.FigureOne.noncongruent
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 5.1"
+      lean: DeepHoles.Grid.layout_cols
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 5.1"
+      lean: DeepHoles.Grid.layout_connected
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 5.1"
+      lean: DeepHoles.Grid.layout_pack
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 5.1"
+      lean: DeepHoles.Grid.layout_rows
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 1.2, Theorem 5.1"
+      lean: DeepHoles.Grid.mem_corner
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 1.2, Theorem 5.1"
+      lean: DeepHoles.Grid.mem_layout
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Lemma 2.1, Theorem 3.3"
+      lean: DeepHoles.GridComponent.at_mem
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Lemma 2.1, Theorem 3.3"
+      lean: DeepHoles.GridComponent.subset
+      module: Solution
+      status: proved
+    - source: "Related lemma for Theorem 3.3"
+      lean: DeepHoles.LatticeMotion.act_inverse
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 1.1, Theorem 3.3"
+      lean: DeepHoles.LatticeMotion.bijective
+      module: Solution
+      status: proved
+    - source: "Related lemma for Theorem 3.3"
+      lean: DeepHoles.LatticeMotion.comp_act
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.3"
+      lean: DeepHoles.LatticeMotion.deep_singleton_iff
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 1.1, Theorem 3.3"
+      lean: DeepHoles.LatticeMotion.near_iff
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 3.3"
+      lean: DeepHoles.LatticeMotion.parityClasses_card
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.3"
+      lean: DeepHoles.LatticeMotion.parity_iff
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.3"
+      lean: DeepHoles.LatticeMotion.sqDist_act
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.1, Theorem 3.3"
+      lean: DeepHoles.Ordinary.eq_seed
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 3.3"
+      lean: DeepHoles.Ordinary.subset_of_rows
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 3.1"
+      lean: DeepHoles.Pattern.even
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 1.1"
+      lean: DeepHoles.PureUnits.exactly
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 1.1"
+      lean: DeepHoles.PureUnits.has
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 3.3"
+      lean: DeepHoles.Rows.array_parity
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 3.3"
+      lean: DeepHoles.Rows.array_parity_counts
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 3.3"
+      lean: DeepHoles.Rows.block_parity
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.Rows.dimensions
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.Rows.mem_block
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 3.3"
+      lean: DeepHoles.Rows.partial_parity_counts
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 4.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1"
+      lean: DeepHoles.SeparatedFamily.forced_witness
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.1"
+      lean: DeepHoles.SeparatedFamily.shell_union
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 4.1"
+      lean: DeepHoles.adjacent_thresholds
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.1"
+      lean: DeepHoles.area_lower
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Corollary A.2"
+      lean: DeepHoles.at_33
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.1"
+      lean: DeepHoles.attain
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 1.2, Lemma 5.2"
+      lean: DeepHoles.balanced_slots
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.2"
+      lean: DeepHoles.bar_at_area
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem A.1"
+      lean: DeepHoles.block_coordinates
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Proposition A.3"
+      lean: DeepHoles.block_threshold_endpoints
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Proposition A.3"
+      lean: DeepHoles.block_threshold_step
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Proposition A.3"
+      lean: DeepHoles.block_thresholds
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 2.1"
+      lean: DeepHoles.bounded_component_iff
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 5.1"
+      lean: DeepHoles.boxHalf_attain
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 5.1"
+      lean: DeepHoles.boxHalf_optimal
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.box_card
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 5.1"
+      lean: DeepHoles.box_cost_iff
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 5.1"
+      lean: DeepHoles.box_deep_iff
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.2"
+      lean: DeepHoles.box_four_iff
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 5.1"
+      lean: DeepHoles.box_half_formula
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 5.1"
+      lean: DeepHoles.box_ideal
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 5.1"
+      lean: DeepHoles.box_lower
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 5.1"
+      lean: DeepHoles.box_ordinary_iff
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 5.1"
+      lean: DeepHoles.box_packing
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 5.1"
+      lean: DeepHoles.box_ring
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 5.1"
+      lean: DeepHoles.box_unit
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2"
+      lean: DeepHoles.capacity67
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Corollary A.2"
+      lean: DeepHoles.capacity67_floor
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 3.3"
+      lean: DeepHoles.capacity_33
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Proposition A.3"
+      lean: DeepHoles.capacity_block_iff
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem A.1"
+      lean: DeepHoles.capacity_bounds
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem A.1"
+      lean: DeepHoles.capacity_by_offsets
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.1"
+      lean: DeepHoles.capacity_density
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem A.1"
+      lean: DeepHoles.capacity_floor_by_offsets
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem A.1"
+      lean: DeepHoles.capacity_gap_iff
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem A.1"
+      lean: DeepHoles.capacity_gap_offsets
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Proposition A.3"
+      lean: DeepHoles.capacity_short
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 4.1"
+      lean: DeepHoles.capacity_slack
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.1"
+      lean: DeepHoles.capacity_small
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem A.1, Theorem 1.2, Lemma 5.2, Proposition A.3, Theorem 3.3"
+      lean: DeepHoles.capacity_spec
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem A.1"
+      lean: DeepHoles.capacity_spec_ceil
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Lemma 5.2, Theorem 4.2"
+      lean: DeepHoles.capacity_spec_sq
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1"
+      lean: DeepHoles.card_rectAt
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem A.1, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 2.3, Lemma 5.2, Theorem 1.1, Proposition A.3, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.ceil_twice_sqrt_le
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 4.1, Theorem 1.2, Lemma 5.2"
+      lean: DeepHoles.ceil_twice_sqrt_succ
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 3.3"
+      lean: DeepHoles.centers_of_rectangle
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 4.2"
+      lean: DeepHoles.chain_poly
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Lemma 2.1"
+      lean: DeepHoles.closure_region
+      module: Solution
+      status: proved
+    - source: "Related lemma for Lemma 3.2"
+      lean: DeepHoles.col_deficit
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2"
+      lean: DeepHoles.conflict68
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Corollary A.2"
+      lean: DeepHoles.conflict68_iff
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Corollary A.2"
+      lean: DeepHoles.conflict68_values
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.3"
+      lean: DeepHoles.congr_centers
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 3.3"
+      lean: DeepHoles.congr_centers_parity_card
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.3"
+      lean: DeepHoles.congr_rectangles
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.2"
+      lean: DeepHoles.congruent_elbow
+      module: Solution
+      status: proved
+    - source: "Related lemma for Theorem 3.3"
+      lean: DeepHoles.congruent_equivalence
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 3.3"
+      lean: DeepHoles.congruent_iff_sqDist
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.2"
+      lean: DeepHoles.congruent_rectAt
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.2"
+      lean: DeepHoles.congruent_rectAt_swap
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Lemma 2.1"
+      lean: DeepHoles.connectedComponentIn_region
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 3.2"
+      lean: DeepHoles.connected_of_cross
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.1"
+      lean: DeepHoles.connected_run_bound
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Proposition A.3"
+      lean: DeepHoles.construction31_counts
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Proposition A.3"
+      lean: DeepHoles.construction31_overlap
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem A.1"
+      lean: DeepHoles.continuous_interval
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem A.1, Theorem 4.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Proposition A.3, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.cost_le_succ_of_le_upper
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 3.2"
+      lean: DeepHoles.cross_bounds
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 1.1, Lemma 2.1"
+      lean: DeepHoles.deep_bijOn
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.deep_disjoint
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 2.3, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.deep_eq
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Lemma 2.1, Theorem 3.3"
+      lean: DeepHoles.deep_iff_emptyComponent
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 2.1"
+      lean: DeepHoles.deep_iff_planeDeep
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 3.1"
+      lean: DeepHoles.deep_singleton_iff
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.defect_bound
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 2.2"
+      lean: DeepHoles.dil_bound
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 2.2"
+      lean: DeepHoles.dil_eq_iff
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 2.2"
+      lean: DeepHoles.dil_rows
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.2"
+      lean: DeepHoles.domino_at_area
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 3.2"
+      lean: DeepHoles.edge_connected_of_cross
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 5.2"
+      lean: DeepHoles.elbow_shape
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.1"
+      lean: DeepHoles.elbow_shell
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 5.2"
+      lean: DeepHoles.elbow_verts
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 1.2, Lemma 5.2"
+      lean: DeepHoles.ellArray_card
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 1.2, Lemma 5.2"
+      lean: DeepHoles.ellArray_sep
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 1.2, Lemma 5.2"
+      lean: DeepHoles.ellArray_verts
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.2, Lemma 5.2"
+      lean: DeepHoles.ell_at_area
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 5.2"
+      lean: DeepHoles.ell_attain
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 5.2"
+      lean: DeepHoles.ell_description
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 5.2"
+      lean: DeepHoles.ell_even
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 5.2"
+      lean: DeepHoles.ell_even_exact
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 5.2"
+      lean: DeepHoles.ell_lower
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 5.2"
+      lean: DeepHoles.ell_odd
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 5.2"
+      lean: DeepHoles.ell_odd_exact
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 5.2"
+      lean: DeepHoles.ell_packing
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.1, Theorem 3.3"
+      lean: DeepHoles.equality_data
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.1"
+      lean: DeepHoles.exact_area_iff
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 2.1"
+      lean: DeepHoles.exact_iff_planeDeep
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Lemma 2.1"
+      lean: DeepHoles.existsUnique_infinite_empty
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 2.1"
+      lean: DeepHoles.existsUnique_unbounded_component
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.1"
+      lean: DeepHoles.exists_seed
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 3.3"
+      lean: DeepHoles.exists_seed_pair
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 4.1"
+      lean: DeepHoles.extra_cells_eq
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 3.1"
+      lean: DeepHoles.extremal_holes
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.1, Theorem 3.3"
+      lean: DeepHoles.extremal_iff
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 3.1"
+      lean: DeepHoles.extremal_iff_intervals
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.feasible_iff
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 5.2"
+      lean: DeepHoles.figure_two_holes
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 5.2"
+      lean: DeepHoles.figure_two_layout
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 5.2"
+      lean: DeepHoles.figure_two_maximizer
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 5.2"
+      lean: DeepHoles.figure_two_panels
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Corollary A.2"
+      lean: DeepHoles.first_conflict68
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.2"
+      lean: DeepHoles.five_shapes
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.2"
+      lean: DeepHoles.five_shapes_congruent
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.forced_cells
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.2"
+      lean: DeepHoles.four_at_area
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 4.2"
+      lean: DeepHoles.four_example
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.2"
+      lean: DeepHoles.four_is_square
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 2.1"
+      lean: DeepHoles.frontier_disjoint_iff
+      module: Solution
+      status: proved
+    - source: "Related lemma for Lemma 3.2"
+      lean: DeepHoles.fullCols_segment
+      module: Solution
+      status: proved
+    - source: "Related lemma for Lemma 3.2"
+      lean: DeepHoles.fullRows_segment
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 3.2"
+      lean: DeepHoles.full_cross
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.3"
+      lean: DeepHoles.full_iff
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Proposition A.3, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.g_eq
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem A.1"
+      lean: DeepHoles.gap_row_four
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem A.1"
+      lean: DeepHoles.gap_row_one
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem A.1"
+      lean: DeepHoles.gap_row_three
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem A.1"
+      lean: DeepHoles.gap_row_two
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Lemma 2.1, Theorem 3.3"
+      lean: DeepHoles.gridComponent_eq
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Lemma 2.1, Theorem 3.3"
+      lean: DeepHoles.gridComponent_iff_finite
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Lemma 2.1, Theorem 3.3"
+      lean: DeepHoles.gridComponent_induction
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Lemma 2.1, Theorem 3.3"
+      lean: DeepHoles.gridComponent_step
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Lemma 2.1, Theorem 3.3"
+      lean: DeepHoles.gridComponent_subset
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Lemma 2.1, Theorem 3.3"
+      lean: DeepHoles.gridComponent_symm
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Lemma 2.1, Theorem 3.3"
+      lean: DeepHoles.gridComponent_trans
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 5.1"
+      lean: DeepHoles.half_rounding
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.has_cross
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 4.1"
+      lean: DeepHoles.has_iff_family
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 2.1"
+      lean: DeepHoles.has_iff_planeDeep
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 5.2"
+      lean: DeepHoles.hole_ring
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.holes_increment
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem A.1"
+      lean: DeepHoles.inverse_indicator
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Lemma 2.1"
+      lean: DeepHoles.isOpen_region
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 4.2"
+      lean: DeepHoles.large_hole_threshold
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.3"
+      lean: DeepHoles.latticeMotion_of_sqDist
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem A.1, Theorem 4.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Proposition A.3, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.le_upper_of_cost
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.2"
+      lean: DeepHoles.maximizer_hole_congruent
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 4.2"
+      lean: DeepHoles.maximizer_hole_size
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 4.1"
+      lean: DeepHoles.maximizer_iff
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 1.2, Lemma 5.2, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.maximum_deep
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.mem_back_iff
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.mem_box_iff
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.mem_dil_verts
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 5.2"
+      lean: DeepHoles.mem_field
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Lemma 2.1, Theorem 3.3"
+      lean: DeepHoles.mem_gridComponent
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 5.2"
+      lean: DeepHoles.mem_indices
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1"
+      lean: DeepHoles.mem_rectAt
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.min_of_seed
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.1, Theorem 3.3"
+      lean: DeepHoles.minimizes_iff
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.minimum_area
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.missing_card
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.missing_cols
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.missing_rows
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.1"
+      lean: DeepHoles.mixed_rings_exact
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.near_iff_exists_mem_box
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Lemma 2.1"
+      lean: DeepHoles.near_iff_tile_inter
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.near_of_mem_box
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.nonempty_verts
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 3.3"
+      lean: DeepHoles.nonunique_partial
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.1"
+      lean: DeepHoles.numerical_thresholds
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.1"
+      lean: DeepHoles.ordinary_corner
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.1"
+      lean: DeepHoles.ordinary_example
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.1, Theorem 3.3"
+      lean: DeepHoles.ordinary_iff
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 3.3"
+      lean: DeepHoles.ordinary_iff_gridComponent
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.1, Theorem 3.3"
+      lean: DeepHoles.ordinary_iff_rows
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.1"
+      lean: DeepHoles.ordinary_run_charge
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.1"
+      lean: DeepHoles.ordinary_seven_lower
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.1"
+      lean: DeepHoles.ordinary_seven_minimum
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.1"
+      lean: DeepHoles.outside_dil_ray
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 2.3"
+      lean: DeepHoles.packing
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 2.3"
+      lean: DeepHoles.packing_all
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 2.3"
+      lean: DeepHoles.packing_full
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 2.3"
+      lean: DeepHoles.packing_sum
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.pad
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1"
+      lean: DeepHoles.pad_exact
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.2"
+      lean: DeepHoles.partial_slack
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 2.3"
+      lean: DeepHoles.pick_cells
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 5.2"
+      lean: DeepHoles.place_bounds
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.2"
+      lean: DeepHoles.places_floor
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 5.2"
+      lean: DeepHoles.places_upper
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.1"
+      lean: DeepHoles.planar_area
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.1"
+      lean: DeepHoles.planar_exact
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 3.1"
+      lean: DeepHoles.planar_extremizers
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.2"
+      lean: DeepHoles.planar_four_at_area
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Theorem 1.1, Theorem 5.1, Theorem 4.2"
+      lean: DeepHoles.planar_iff
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.1"
+      lean: DeepHoles.planar_max
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 5.1"
+      lean: DeepHoles.planar_rectangle
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 4.2"
+      lean: DeepHoles.planar_small_holes
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Lemma 2.1"
+      lean: DeepHoles.planeComponent_iff
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Lemma 2.1"
+      lean: DeepHoles.planeComponent_region_iff
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Lemma 2.1"
+      lean: DeepHoles.planeDeep_iff_exists
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 2.1"
+      lean: DeepHoles.poly_iff_isConnected_interior
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1"
+      lean: DeepHoles.poly_iff_paths
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1"
+      lean: DeepHoles.poly_shells
+      module: Solution
+      status: proved
+    - source: "Related lemma for Theorem 4.1"
+      lean: DeepHoles.projection_budget
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 4.1"
+      lean: DeepHoles.projection_budget_full
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 4.1"
+      lean: DeepHoles.projection_increment
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Proposition A.3"
+      lean: DeepHoles.prop31_correction
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Proposition A.3"
+      lean: DeepHoles.prop31_equality_witness
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Proposition A.3"
+      lean: DeepHoles.prop31_sharp
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Proposition A.3"
+      lean: DeepHoles.prop610_correction
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.1"
+      lean: DeepHoles.pure_area_iff
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 5.1"
+      lean: DeepHoles.pure_rectangle_iff
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 5.1"
+      lean: DeepHoles.quotient_rounding
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 1.2, Theorem 5.1"
+      lean: DeepHoles.rectAt_dims
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.2"
+      lean: DeepHoles.rect_possible_iff
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.2"
+      lean: DeepHoles.rect_rotate
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.3"
+      lean: DeepHoles.rectangleCenters_separated
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.3"
+      lean: DeepHoles.rectangleCenters_verts
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 5.1"
+      lean: DeepHoles.rectangle_area_iff
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Lemma 2.1"
+      lean: DeepHoles.region_bounded_iff
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Lemma 2.1"
+      lean: DeepHoles.region_compl
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Lemma 2.1"
+      lean: DeepHoles.region_eq_interior
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Lemma 2.1"
+      lean: DeepHoles.region_injective
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Lemma 2.1"
+      lean: DeepHoles.region_sub_tiles
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.1"
+      lean: DeepHoles.rings_exact
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 5.1"
+      lean: DeepHoles.root_rounding
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.row_deficit
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.3"
+      lean: DeepHoles.seed_centers
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.seed_deep
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.seed_has
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 3.1"
+      lean: DeepHoles.seed_poly
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.self_dil_verts
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 3.2"
+      lean: DeepHoles.separated_verts_injective
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 4.2"
+      lean: DeepHoles.sharp_four
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1"
+      lean: DeepHoles.shell_rect_poly
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1"
+      lean: DeepHoles.shell_subset
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.2"
+      lean: DeepHoles.single_hole_spectrum
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.singleton_start
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.2"
+      lean: DeepHoles.spectrum_examples
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.2"
+      lean: DeepHoles.square_examples
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem A.1"
+      lean: DeepHoles.square_threshold
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 5.2"
+      lean: DeepHoles.stripe_pack
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 4.1"
+      lean: DeepHoles.surplus_interval
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem A.1, Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Proposition A.3, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.target_exists
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem A.1, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 2.3, Lemma 5.2, Theorem 1.1, Proposition A.3, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.target_iff_ceil
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Proposition A.3, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.target_positive
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 1.2, Lemma 5.2"
+      lean: DeepHoles.two_lines
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 3.3"
+      lean: DeepHoles.unique_full
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 3.3"
+      lean: DeepHoles.uniqueness
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 1.2"
+      lean: DeepHoles.unit_at_area
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Corollary A.2"
+      lean: DeepHoles.upper_33
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem A.1"
+      lean: DeepHoles.upper_floor
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem A.1"
+      lean: DeepHoles.upper_spec
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem A.1"
+      lean: DeepHoles.upper_spec_real
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 2.2"
+      lean: DeepHoles.verts_bound
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.verts_card
+      module: Solution
+      status: proved
+    - source: "Related lemma for Lemma 3.2"
+      lean: DeepHoles.verts_col_even
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Lemma 2.2, Lemma 3.2"
+      lean: DeepHoles.verts_eq_iff
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 5.1"
+      lean: DeepHoles.verts_rectAt
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 3.1, Theorem 3.3, Lemma 3.2"
+      lean: DeepHoles.verts_row_even
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Corollary A.2, Theorem 4.1, Theorem 3.1, Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 5.1, Theorem 4.2, Theorem 3.3"
+      lean: DeepHoles.witness_constraints
+      module: Solution
+      status: proved
+    - source: "Statement or proof of Theorem 4.1"
+      lean: DeepHoles.witness_iff_family
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 3.3"
+      lean: DeepHoles.xs_interval
+      module: Solution
+      status: proved
+    - source: "Supporting lemma for Theorem 1.2, Lemma 5.2, Theorem 1.1, Theorem 3.3"
+      lean: DeepHoles.ys_interval
+      module: Solution
+      status: proved
