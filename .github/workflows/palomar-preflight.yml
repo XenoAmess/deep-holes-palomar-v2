@@ -1,4 +1,5 @@
 name: Palomar mechanical preflight
+run-name: Verify 335 deep-hole theorems for Zenodo v2
 on:
   workflow_dispatch:
     inputs:
